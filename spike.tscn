@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://8jlulvdj03he"]
+
+[ext_resource type="Script" uid="uid://dcc3yrsigr0ps" path="res://spike.gd" id="1_7k7bx"]
+[ext_resource type="Texture2D" uid="uid://f2w048pj3oh" path="res://EVIL ice spikes.png" id="2_tggh8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
+size = Vector2(1846.1501, 54.239994)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jx8tp"]
+radius = 38.17737
+height = 439.94922
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(41.814407, 269.00232)
+
+[node name="spike" type="Node2D" unique_id=1124642234]
+position = Vector2(789, -76)
+scale = Vector2(1.1001271, 1.015435)
+script = ExtResource("1_7k7bx")
+
+[node name="EvilIceSpikes2" type="Sprite2D" parent="." unique_id=1833550758]
+position = Vector2(401.5, 832.5166)
+scale = Vector2(3.1666675, 7.367035)
+texture = ExtResource("2_tggh8")
+
+[node name="EvilIceSpikes" type="Sprite2D" parent="." unique_id=2086789204]
+position = Vector2(401.9314, -79.86563)
+rotation = 3.1224813
+scale = Vector2(-3.7628026, 8.331211)
+texture = ExtResource("2_tggh8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1392546385]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D" unique_id=943156211]
+position = Vector2(-520.8489, 1136.4587)
+shape = SubResource("RectangleShape2D_bx8n8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1908323696]
+position = Vector2(400.86276, 723.82776)
+shape = SubResource("CapsuleShape2D_jx8tp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1841437797]
+position = Vector2(402.68073, 59.087975)
+shape = SubResource("CapsuleShape2D_jx8tp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D" unique_id=547922565]
+position = Vector2(-493.12482, -433.84222)
+shape = SubResource("RectangleShape2D_bx8n8")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=109848260]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=725671110]
+position = Vector2(408.13467, 394.90463)
+shape = SubResource("RectangleShape2D_5h11f")

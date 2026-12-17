@@ -1,10 +1,35 @@
 [gd_scene format=3 uid="uid://by7nyx5t5cvmy"]
 
+[ext_resource type="AudioStream" uid="uid://b1qn3bymm216t" path="res://hitslab-intense-intense-chase-investigation-music-412316.mp3" id="1_272bh"]
 [ext_resource type="Texture2D" uid="uid://dksdplc3fugep" path="res://background.jpeg" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://d3yss82yi8ri1" path="res://santa.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://n1a4hpcdnfhx" path="res://audio_stream_player_2d.gd" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://8jlulvdj03he" path="res://spike.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bovxvimbmdepb" path="res://canvas_layer.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bh0a64u6mfls" path="res://spike_spawner.gd" id="5_lquwl"]
 
 [node name="main" type="Node" unique_id=1406404005]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1935053479]
+stream = ExtResource("1_272bh")
+script = ExtResource("2_5vw27")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=682913380]
 position = Vector2(574.5, 324)
 scale = Vector2(2.124074, 1.7459459)
 texture = ExtResource("1_ig7tw")
+
+[node name="santa" parent="." unique_id=673951381 instance=ExtResource("2_0xm2m")]
+
+[node name="spike" parent="." unique_id=1124642234 instance=ExtResource("3_h2yge")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1959720663]
+script = ExtResource("4_1bvp3")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1684881628]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SpikeSpawner" type="Node2D" parent="." unique_id=1895907956]
+script = ExtResource("5_lquwl")
+spike_scene = ExtResource("3_h2yge")
