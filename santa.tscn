@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://d3yss82yi8ri1"]
 
+[ext_resource type="Script" uid="uid://ba8h2gdxobr8r" path="res://santa.gd" id="1_3hfj6"]
+[ext_resource type="Texture2D" uid="uid://bvcjgmk8xa8um" path="res://super sayin santa.png" id="2_gsaca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
+size = Vector2(102, 19)
+
 [node name="santa" type="CharacterBody2D" unique_id=673951381]
+script = ExtResource("1_3hfj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565855908]
+position = Vector2(211, 97)
+scale = Vector2(1.2416667, 1.3142858)
+texture = ExtResource("2_gsaca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=395465339]
+position = Vector2(209, 84.5)
+shape = SubResource("RectangleShape2D_bx8n8")
